@@ -31,16 +31,20 @@ export default function PublicHeader({
 
   function linkClass(href: string, mobile = false) {
     const active = isActive(href);
-    return `${mobile ? "block rounded-lg px-3 py-3" : "whitespace-nowrap"} text-sm transition ${
-      active
-        ? "font-semibold text-[#9b6b2e]"
-        : "font-medium text-[#444444] hover:text-black"
-    }`;
+    const layout = mobile
+      ? "relative flex w-full justify-center rounded-lg px-3 py-3"
+      : "relative inline-flex whitespace-nowrap px-1 py-2";
+    const fontSize = mobile ? "text-sm" : "text-xs lg:text-[13px] xl:text-sm";
+    const state = active
+      ? "font-semibold text-[#9b6b2e] after:absolute after:inset-x-1 after:bottom-0 after:h-px after:bg-[#9b6b2e]"
+      : "font-medium text-[#444444] hover:text-[#9b6b2e]";
+
+    return `${layout} ${fontSize} transition-colors duration-200 ${state}`;
   }
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#e7e5e4] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex min-h-[68px] max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:gap-5">
+      <div className="mx-auto grid min-h-[68px] max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-5">
         <Link href="/" className="flex shrink-0 items-center">
           <Image
             src="/houseziffy-logo.png"
@@ -52,7 +56,10 @@ export default function PublicHeader({
           />
         </Link>
 
-        <nav className="hidden min-w-0 items-center gap-4 lg:flex xl:gap-6" aria-label="Main navigation">
+        <nav
+          className="hidden items-center justify-center gap-4 whitespace-nowrap lg:col-start-2 lg:row-start-1 lg:flex xl:gap-7"
+          aria-label="Main navigation"
+        >
           {links.map((link) => (
             <Link
               key={link.href}
@@ -65,7 +72,7 @@ export default function PublicHeader({
           ))}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="col-start-2 row-start-1 flex shrink-0 items-center justify-self-end gap-2 sm:gap-3 lg:col-start-3">
           <button
             type="button"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
@@ -84,7 +91,7 @@ export default function PublicHeader({
           className="border-t border-[#e7e5e4] bg-white px-4 py-2 lg:hidden"
           aria-label="Mobile navigation"
         >
-          <div className="mx-auto flex max-w-[1250px] flex-col">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-center gap-1">
             {links.map((link) => (
               <Link
                 key={link.href}
