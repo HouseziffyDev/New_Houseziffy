@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PropertyStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  PUBLISHED
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  SITE_VISIT_SCHEDULED
+  CONVERTED
+  CLOSED
+}
+
+enum ListingPurpose {
+  SALE
+  RENT
+  LEASE
+}
+
+model User {
+  id          String   @id @default(cuid())
+  firebaseUid String   @unique
+  name        String?
+  email       String?  @unique
+  phone       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  savedProperties SavedProperty[]
+  enquiries       Enquiry[]
+
+  @@index([firebaseUid])
+}
+
+model Property {
+  id              String         @id @default(cuid())
+  title           String
+  city            String
+  type            String
+  bhk             String
+  price           String
+  images          String[]       @default([])
+  videos          String[]       @default([])
+  status          PropertyStatus @default(DRAFT)
+  approvalRemarks String?
+
+  // Property Location
+  state    String?
+  locality String?
+  address  String?
+  pincode  String?
+
+  // Property Details
+  description String?
+  areaSqft    Float?
+  bathrooms   Int?
+  balconies   Int?
+  furnishing  String?
+  amenities   String[] @default([])
+
+  // Listing and Pricing
+  listingPurpose  ListingPurpose @default(SALE)
+  salePrice       String?
+  monthlyRent     String?
+  securityDeposit String?
+  leaseAmount     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  enquiries    Enquiry[]
+  savedByUsers SavedProperty[]
+}
+
+model SavedProperty {
+  id         String   @id @default(cuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([userId])
+  @@index([propertyId])
+}
+
+model Enquiry {
+  id                   String        @id @default(cuid())
+  propertyId           String
+  userId               String?
+  name                 String
+  phone                String
+  email                String
+  enquiryType          String
+  preferredContactTime String?
+  message              String?
+  source               String        @default("WEBSITE")
+  status               EnquiryStatus @default(NEW)
+  assignedTo           String?
+  consent              Boolean       @default(false)
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  followUps EnquiryFollowUp[]
+  property  Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user      User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([propertyId])
+  @@index([userId])
+  @@index([status])
+  @@index([phone])
+  @@index([createdAt])
+}
+
+model Executive {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String?
+  email     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([isActive])
+}
+
+model EnquiryFollowUp {
+  id             String    @id @default(cuid())
+  enquiryId      String
+  remarks        String
+  nextFollowUpAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+
+  @@index([enquiryId])
+  @@index([nextFollowUpAt])
+}
