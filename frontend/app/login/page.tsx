@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import CurrentYear from "@/components/CurrentYear";
+import PublicHeader from "@/components/PublicHeader";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -146,7 +147,9 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen min-h-[100svh] flex items-center justify-center bg-[#f5f6f8] px-4 py-8 sm:px-6">
+    <>
+    <PublicHeader />
+    <main className="flex min-h-[calc(100svh-72px)] items-center justify-center bg-[#f5f6f8] px-4 py-8 sm:px-6">
       <div className="w-full max-w-[440px]">
         <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_12px_45px_rgba(23,44,66,0.08)] sm:p-9">
 
@@ -329,5 +332,6 @@ export default function LoginPage() {
         </p>
       </div>
     </main>
+    </>
   );
 }

@@ -36,7 +36,7 @@ export default function SiteFooter() {
             <ul className="mt-4 space-y-3">
               <li><Link href="/" className={linkClass}>Home</Link></li>
               <li><Link href="/#properties" className={linkClass}>Buy</Link></li>
-              <li><Link href="/#about" className={linkClass}>About Us</Link></li>
+              <li><Link href="/about" className={linkClass}>About Us</Link></li>
               <li><Link href="/#contact" className={linkClass}>Contact</Link></li>
             </ul>
           </nav>

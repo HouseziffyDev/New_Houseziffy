@@ -7,6 +7,7 @@ import { auth } from "@/lib/firebase";
 import ProfileMenu from "@/components/ProfileMenu";
 import PublicHeader from "@/components/PublicHeader";
 import SiteFooter from "@/components/SiteFooter";
+import FaqSection from "@/components/FaqSection";
 import {
   onAuthStateChanged,
   signOut,
@@ -511,10 +512,7 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section
-        id="about"
-        className="mx-auto grid max-w-[1200px] gap-8 border-t border-[#e7e5e4] px-5 py-16 sm:px-6 md:grid-cols-2"
-      >
+      <section className="mx-auto grid max-w-[1200px] gap-8 border-t border-[#e7e5e4] px-5 py-16 sm:px-6 md:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[2px] text-gray-500">
             About Houseziffy
@@ -530,6 +528,12 @@ export default function Home() {
           Our goal is to make property discovery easier with
           clear information, useful location details and support from our
           team.
+          <Link
+            href="/about"
+            className="mt-4 inline-flex font-semibold text-[#9b6b2e] transition hover:text-[#172c42] hover:underline"
+          >
+            Learn more about Houseziffy
+          </Link>
         </p>
       </section>
 
@@ -560,6 +564,7 @@ export default function Home() {
         </div>
       </section>
 
+      <FaqSection />
       <SiteFooter />
     </main>
   );
